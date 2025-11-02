@@ -1,0 +1,19 @@
+import turtle, math, colorsys
+
+turtle.bgcolor("black")
+t = turtle.Turtle()
+t.hideturtle()
+t.speed(0)
+turtle.tracer(False)
+
+for frame in range(720):
+    t.clear()
+    for i in range(100):
+        x = i * 6 - 300
+        y = math.sin(math.radians(i * 10 + frame)) * 50 + math.sin(math.radians(i * 15 - frame)) * 30
+        color = colorsys.hsv_to_rgb((i / 100 + frame / 360) % 1, 1, 1)
+        t.up()
+        t.goto(x, y)
+        t.down()
+        t.dot(8, color)
+    turtle.update()
